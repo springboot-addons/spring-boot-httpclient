@@ -17,7 +17,7 @@ Actuator / Micrometer pipeline (`/actuator/metrics`, Prometheus, OTLP, ...).
 <dependency>
     <groupId>io.github.springboot-addons</groupId>
     <artifactId>spring-boot-starter-httpclient5-actuator</artifactId>
-    <version>2.0.2</version>
+    <version>2.0.3</version>
 </dependency>
 
 <!-- Any Micrometer registry: Prometheus, OTLP, ... -->
