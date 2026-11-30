@@ -13,14 +13,14 @@ Published on Maven Central under `io.github.springboot-addons`.
 | 3.3.x | 5.3.x | 1.0.x | `1.0.6` |
 | 3.4.x | 5.4.x | 1.2.x | `1.2.1` |
 | 3.5.x | 5.5.x | 1.3.x | `1.3.1` |
-| 4.0.x | 5.5.x | 2.0.x | `2.0.2` |
-| 4.1.x | 5.6.x | 2.1.x | `2.1.2` |
-| 4.2.x | 5.6.x | 2.2.x | `2.2.1` |
+| 4.0.x | 5.5.x | 2.0.x | `2.0.3` |
+| 4.1.x | 5.6.x | 2.1.x | `2.1.3` |
+| 4.2.x | 5.6.x | 2.2.x | `2.2.2` |
 
 "Recommended" is the latest release of the corresponding starter line.
 
-`develop` (the integration branch) targets Spring Boot 4.2.x; current version `2.2.2-SNAPSHOT`,
-last release `2.2.1`. Fixes are promoted to `hc5-sb42` and backported to the other `hc5-*`
+`develop` (the integration branch) targets Spring Boot 4.2.x; current version `2.2.3-SNAPSHOT`,
+last release `2.2.2`. Fixes are promoted to `hc5-sb42` and backported to the other `hc5-*`
 branches by cherry-pick.
 
 Java 17 is the runtime target. The build runs on JDK 17 up to JDK 25.
@@ -42,7 +42,7 @@ Java 17 is the runtime target. The build runs on JDK 17 up to JDK 25.
 <dependency>
     <groupId>io.github.springboot-addons</groupId>
     <artifactId>spring-boot-starter-httpclient5</artifactId>
-    <version>2.2.1</version>
+    <version>2.2.2</version>
 </dependency>
 ```
 

@@ -9,7 +9,7 @@ release instructions are in [AGENTS.md](AGENTS.md); user documentation starts at
 - Group: `io.github.springboot-addons`
 - Working branch: `develop` (Spring Boot 4.2.x); release branches: `hc5-sb42`, `hc5-sb41`,
   `hc5-sb4`, `hc5-sb3`
-- Current version: `2.2.2-SNAPSHOT`; last release: `2.2.1`
+- Current version: `2.2.3-SNAPSHOT`; last release: `2.2.2`
 - Runtime target: Java 17; build validated with JDK 25
 - Maven Wrapper: 3.9.11
 - Public Maven repository: Maven Central
