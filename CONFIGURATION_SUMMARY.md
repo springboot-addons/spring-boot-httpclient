@@ -4,7 +4,7 @@
 short overview; see the [configuration guide](docs/configuration-guide.md) and the
 [full reference](docs/CONFIGURATION-ALL.md) for details.
 
-## Four layers
+## Five layers
 
 1. **Bootstrap flags** – enable/disable auto-configuration
    (`spring.httpclient5.core.enabled`, `.core.actuator.enabled`, `.core.resilience4j.enabled`,
@@ -14,7 +14,9 @@ short overview; see the [configuration guide](docs/configuration-guide.md) and t
 3. **Request rules** – `spring.httpclient5.request-config`: regex rules on `METHOD + " " + URI`
    that carry Apache `RequestConfig` values plus credentials, retries, interceptors, context,
    Resilience4j settings and adaptive-timeout activation.
-4. **Starter features** – header propagation, Actuator metrics, adaptive response timeout and
+4. **TLS / client certificates** – `spring.httpclient5.ssl`: per-host client keystore (mTLS) for
+   both pools, with opt-in insecure options (`trust-all`, `insecure-hostname-verification`).
+5. **Starter features** – header propagation, Actuator metrics, adaptive response timeout and
    Resilience4j handlers.
 
 ## Zero-configuration defaults

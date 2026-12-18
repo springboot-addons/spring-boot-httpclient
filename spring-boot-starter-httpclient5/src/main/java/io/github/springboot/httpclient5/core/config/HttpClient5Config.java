@@ -25,10 +25,12 @@ import io.github.springboot.httpclient5.core.config.model.CharCodingConfigProper
 import io.github.springboot.httpclient5.core.config.model.ConnectionConfigProperties;
 import io.github.springboot.httpclient5.core.config.model.ConnectionManagerConfigProperties;
 import io.github.springboot.httpclient5.core.config.model.DefaultConfigConfigurer;
+import io.github.springboot.httpclient5.core.config.model.HostSslProperties;
 import io.github.springboot.httpclient5.core.config.model.Http1ConfigProperties;
 import io.github.springboot.httpclient5.core.config.model.IOReactorConfigProperties;
 import io.github.springboot.httpclient5.core.config.model.RequestConfigProperties;
 import io.github.springboot.httpclient5.core.config.model.SocketConfigProperties;
+import io.github.springboot.httpclient5.core.config.model.SslProperties;
 import io.github.springboot.httpclient5.core.utils.PatternUtils;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -75,6 +77,9 @@ public class HttpClient5Config {
 	private AdaptiveTimeoutProperties adaptiveTimeout = new AdaptiveTimeoutProperties();
 
 	@NestedConfigurationProperty
+	private SslProperties ssl = new SslProperties();
+
+	@NestedConfigurationProperty
 	private Map<String, RequestConfigProperties> requestConfig = new HashMap<String, RequestConfigProperties>();
 
 	@NestedConfigurationProperty
@@ -113,6 +118,10 @@ public class HttpClient5Config {
 		Map<String, ConnectionConfigProperties> ehcAsync = new HashMap<String, ConnectionConfigProperties>();
 		asyncPool.getHostConfig().forEach((k, v) -> ehcAsync.put(normalizeAndExpandHost(k), v));
 		asyncPool.setHostConfig(ehcAsync) ;
+
+		Map<String, HostSslProperties> sslHosts = new HashMap<>();
+		ssl.getHosts().forEach((k, v) -> sslHosts.put(normalizeAndExpandHost(k), v));
+		ssl.setHosts(sslHosts);
 
 		if (autoconfig) {
 			if (requestConfig.isEmpty()) {

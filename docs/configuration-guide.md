@@ -30,13 +30,14 @@ spring:
 2. [Connection pools](#connection-pools)
 3. [Request rules](#request-rules)
 4. [Authentication](#authentication)
-5. [Retries](#retries)
-6. [Interceptors and request context](#interceptors-and-request-context)
-7. [Resilience4j](#resilience4j)
-8. [Web starter](#web-starter)
-9. [Actuator](#actuator)
-10. [Extension points](#extension-points)
-11. [Zero-configuration defaults](#zero-configuration-defaults)
+5. [Client certificates (mTLS)](#client-certificates-mtls)
+6. [Retries](#retries)
+7. [Interceptors and request context](#interceptors-and-request-context)
+8. [Resilience4j](#resilience4j)
+9. [Web starter](#web-starter)
+10. [Actuator](#actuator)
+11. [Extension points](#extension-points)
+12. [Zero-configuration defaults](#zero-configuration-defaults)
 
 ---
 
@@ -336,6 +337,71 @@ credentials: PREEMPTIVE(user:password)
 - The first `:` separates the user from the password; the password may contain `:` characters.
 - Malformed values (no colon, blank user, unclosed prefix) are rejected.
 
+## Client certificates (mTLS)
+
+Client-certificate authentication is configured under `spring.httpclient5.ssl` for both the
+synchronous and asynchronous clients:
+
+```yaml
+spring:
+  httpclient5:
+    ssl:
+      key-store:                              # default client identity (optional)
+        location: file:/etc/certs/client.p12
+        type: PKCS12                          # PKCS12 (default) or JKS
+        password: ${CLIENT_KEYSTORE_PASSWORD}
+        key-password: ${CLIENT_KEY_PASSWORD}  # optional, defaults to password
+        key-alias: client                     # required when the keystore has several keys
+      hosts:
+        '[https://api.partner-a.com]':        # normalized to https://api.partner-a.com:443
+          key-store:
+            location: classpath:certs/partner-a.p12
+            password: ${PARTNER_A_KEYSTORE_PASSWORD}
+            key-alias: partner-a
+```
+
+Rules:
+
+- `key-store.location` uses Spring `Resource` syntax (`classpath:`, `file:`, ...). The keystore is
+  loaded at startup; missing files, wrong passwords, missing aliases or several private keys
+  without `key-alias` fail the application startup.
+- Host keys follow the same convention as `pool.host-config`: placeholders are resolved and the
+  default port is added (`https` → `:443`).
+- `ssl.key-store` is inherited by every host, including hosts without a specific entry. A host
+  `key-store` overrides it for that host only.
+- Trust and hostname verification use the JVM defaults. The certificate is sent for every HTTPS
+  request sent to a configured host, whatever the HTTP method or path.
+
+For development or test servers only, verification can be disabled explicitly. Each enabled option
+logs a `WARN` at startup:
+
+```yaml
+spring:
+  httpclient5:
+    ssl:
+      trust-all: false                        # global opt-in
+      insecure-hostname-verification: false   # global opt-in
+      hosts:
+        '[https://sandbox.partner-b.com]':
+          trust-all: true                     # do not verify the server certificate
+          insecure-hostname-verification: true  # do not verify the server hostname
+```
+
+- `trust-all` accepts any server certificate, including self-signed ones.
+- `insecure-hostname-verification` disables the hostname check while still verifying the trust
+  chain unless `trust-all` is also enabled.
+- Both options can be set globally and overridden per host (`false` on a host re-enables the safe
+  behaviour).
+- Custom `LayeredConnectionSocketFactory` (sync), `TlsSocketStrategy` (sync) or `TlsStrategy`
+  (async) beans take precedence over the configured TLS strategy.
+
+Limits:
+
+- Keystores are loaded once at startup; certificate rotation requires a restart.
+- PEM certificate/key files are not supported (use PKCS12 or JKS).
+- The trust store is not configurable; only the JVM trust settings and the explicit `trust-all`
+  opt-in are available.
+
 ## Retries
 
 Two independent retry mechanisms exist:
@@ -506,6 +572,8 @@ differences between starter lines.
 
 - `RequestConfigCustomizer` bean: adjust the resolved `RequestConfigProperties` per method/URI.
 - Custom `HttpClientBuilder` / `HttpAsyncClientBuilder` beans: the starter starts from them.
+- Custom `LayeredConnectionSocketFactory` (sync), `TlsSocketStrategy` (sync) or `TlsStrategy`
+  (async) bean: overrides the TLS strategy built from `spring.httpclient5.ssl`.
 - Custom `CookieStore`, `CredentialsStore`, `HttpRequestInterceptor`, `HttpResponseInterceptor`,
   `ExecChainHandler`, `AsyncExecChainHandler`, `ConnectionReuseStrategy`,
   `ConnectionKeepAliveStrategy`, `HttpRequestRetryStrategy` beans are picked up automatically.

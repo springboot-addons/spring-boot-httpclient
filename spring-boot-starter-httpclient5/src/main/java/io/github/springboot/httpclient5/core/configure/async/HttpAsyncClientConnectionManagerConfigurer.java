@@ -2,6 +2,7 @@ package io.github.springboot.httpclient5.core.configure.async;
 
 import org.apache.hc.client5.http.SchemePortResolver;
 import org.apache.hc.client5.http.impl.nio.PoolingAsyncClientConnectionManager;
+import org.apache.hc.core5.http.nio.ssl.TlsStrategy;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -11,6 +12,7 @@ import io.github.springboot.httpclient5.core.config.HttpClient5Config;
 import io.github.springboot.httpclient5.core.config.model.AsyncConnectionManagerConfigProperties;
 import io.github.springboot.httpclient5.core.configure.ConfigurableConnPoolControl;
 import io.github.springboot.httpclient5.core.configure.PoolingHttpClientConnectionManagerPostConfigurer;
+import io.github.springboot.httpclient5.core.ssl.ClientTlsSupport;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Delegate;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +25,12 @@ public class HttpAsyncClientConnectionManagerConfigurer {
 	
 	@Autowired
 	private ObjectProvider<PoolingHttpClientConnectionManagerPostConfigurer> cmConfigurers;
+
+	@Autowired
+	private ClientTlsSupport clientTlsSupport;
+
+	@Autowired(required = false)
+	private ObjectProvider<TlsStrategy> tlsStrategyProvider;
 	
 	@Bean
 	public PoolingAsyncClientConnectionManager defaultAsyncConnectionManager(
@@ -36,6 +44,12 @@ public class HttpAsyncClientConnectionManagerConfigurer {
 		//httpConnectionFactory.ifAvailable(pool::setConnectionFactory);
 		// Unavailable
 		//sslSocketFactoryProvider.ifAvailable(pool::setSSLSocketFactory);
+		TlsStrategy customTlsStrategy = tlsStrategyProvider != null ? tlsStrategyProvider.getIfAvailable() : null;
+		if (customTlsStrategy != null) {
+			pool.setTlsStrategy(customTlsStrategy);
+		} else if (clientTlsSupport.isConfigured()) {
+			pool.setTlsStrategy(clientTlsSupport.getTlsStrategy());
+		}
 		schemePortResolverProvider.ifAvailable(pool::setSchemePortResolver);
 		
 		// Unavailable

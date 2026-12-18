@@ -330,6 +330,43 @@ spring:
           max-connections: 20
 ```
 
+### Client certificates (mTLS)
+
+Shared by the synchronous and asynchronous clients. Host keys use the same normalization as
+`host-config` (placeholders expanded, default port added).
+
+| Full key | Default | Description |
+|---|---|---|
+| `spring.httpclient5.ssl.key-store.location` | unset | Default client keystore (`classpath:` / `file:` resource) |
+| `spring.httpclient5.ssl.key-store.type` | `PKCS12` | Keystore type (`PKCS12` or `JKS`) |
+| `spring.httpclient5.ssl.key-store.password` | unset | Keystore password |
+| `spring.httpclient5.ssl.key-store.key-password` | keystore password | Private key password |
+| `spring.httpclient5.ssl.key-store.key-alias` | single key | Private key alias; required when several keys exist |
+| `spring.httpclient5.ssl.trust-all` | `false` | Disable server certificate verification globally (insecure) |
+| `spring.httpclient5.ssl.insecure-hostname-verification` | `false` | Disable server hostname verification globally (insecure) |
+| `spring.httpclient5.ssl.hosts.<host>.key-store.location` | inherited | Per-host client keystore |
+| `spring.httpclient5.ssl.hosts.<host>.key-store.type` | `PKCS12` | Per-host keystore type |
+| `spring.httpclient5.ssl.hosts.<host>.key-store.password` | unset | Per-host keystore password |
+| `spring.httpclient5.ssl.hosts.<host>.key-store.key-password` | keystore password | Per-host private key password |
+| `spring.httpclient5.ssl.hosts.<host>.key-store.key-alias` | single key | Per-host private key alias |
+| `spring.httpclient5.ssl.hosts.<host>.trust-all` | global value | Override `trust-all` for this host |
+| `spring.httpclient5.ssl.hosts.<host>.insecure-hostname-verification` | global value | Override hostname verification for this host |
+
+```yaml
+spring:
+  httpclient5:
+    ssl:
+      key-store:
+        location: file:/etc/certs/default-client.p12
+        password: ${CLIENT_KEYSTORE_PASSWORD}
+      hosts:
+        '[https://api.partner-a.com]':
+          key-store:
+            location: classpath:certs/partner-a.p12
+            password: ${PARTNER_A_KEYSTORE_PASSWORD}
+            key-alias: partner-a
+```
+
 ---
 
 ## 3. Web starter

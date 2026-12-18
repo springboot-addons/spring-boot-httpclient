@@ -159,6 +159,43 @@ What is available per rule:
 - `error-management`: Resilience4j circuit breaker/rate limiter settings;
 - `headers-propagation`: web starter header rules (see below).
 
+## Client certificates (mTLS)
+
+Client-certificate authentication is configured per host under `spring.httpclient5.ssl` and
+applies to both the synchronous and asynchronous clients:
+
+```yaml
+spring:
+  httpclient5:
+    ssl:
+      key-store:                              # optional default identity
+        location: file:/etc/certs/client.p12
+        type: PKCS12                          # PKCS12 (default) or JKS
+        password: ${CLIENT_KEYSTORE_PASSWORD}
+        key-password: ${CLIENT_KEY_PASSWORD}  # optional
+        key-alias: client                     # required if several keys
+      hosts:
+        '[https://api.partner-a.com]':
+          key-store:
+            location: classpath:certs/partner-a.p12
+            password: ${PARTNER_A_KEYSTORE_PASSWORD}
+            key-alias: partner-a
+        '[https://sandbox.partner-b.com]':     # dev/test only
+          trust-all: true
+          insecure-hostname-verification: true
+```
+
+- Host keys are normalized like `pool.host-config` (`https://host` → `https://host:443`) and
+  placeholders are resolved.
+- Invalid keystores, passwords or aliases fail the application startup.
+- Server trust and hostname verification use the JVM defaults. `trust-all` and
+  `insecure-hostname-verification` are explicit opt-ins (global or per host) that log a warning.
+- Custom `LayeredConnectionSocketFactory`, `TlsSocketStrategy` or `TlsStrategy` beans override
+  the configured strategy.
+
+See the [configuration guide](docs/configuration-guide.md#client-certificates-mtls) for details
+and limits.
+
 ## Header propagation (web starter)
 
 ```yaml
