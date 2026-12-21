@@ -11,8 +11,8 @@ The repository root is this directory (`spring-boot-httpclient`). It is **not** 
 `rci-socle-api` repository anymore: do not reference, import or copy files from
 `d:\workspace\rci-socle-api-sb4`.
 
-Current version: `2.2.3-SNAPSHOT`. Last release: `2.2.2` (tag
-`spring-boot-starter-httpclient5-parent-2.2.2`).
+Current version: `2.2.4-SNAPSHOT`. Last release: `2.2.3` (tag
+`spring-boot-starter-httpclient5-parent-2.2.3`).
 
 ## Branches
 
@@ -47,7 +47,7 @@ versions differ. Promote to `hc5-sb42` with a merge, and backport to the other l
 - Target: **Java 17** (`java.version=17`, `maven.compiler.release=17`).
 - Build JDK: **17 minimum, validated with JDK 25**. The build must stay JDK 25 compatible.
 - Maven: **3.9.11** through the wrapper (`mvnw`, `mvnw.cmd`).
-- Spring Boot: **4.2.0** (parent BOM). HttpClient 5 version is inherited from the BOM (5.6.x).
+- Spring Boot: **4.2.1** (parent BOM). HttpClient 5 version is inherited from the BOM (5.6.x).
 - Lombok and `spring-boot-configuration-processor` are annotation processors.
 
 ### JDK 23+ / JDK 25 specifics
@@ -136,7 +136,7 @@ After the release, merge the release commits back into `develop`.
   - `releaseProfiles=release-sign-artifacts` → no need for `-Prelease-sign-artifacts`.
   - `pushChanges=true` → commits, tags and pushes automatically.
   - `localCheckout=true` + `preparationGoals=clean verify`.
-  - Tag format: `<artifactId>-<version>` (e.g. `spring-boot-starter-httpclient5-parent-2.2.2`).
+  - Tag format: `<artifactId>-<version>` (e.g. `spring-boot-starter-httpclient5-parent-2.2.3`).
 - `maven-gpg-plugin` is only active in the `release-sign-artifacts` profile (perform), so normal
   builds never sign.
 - `central-publishing-maven-plugin` publishes automatically (`autoPublish=true`,
