@@ -207,7 +207,7 @@ limits.
 
 Diagnostics:
 
-- `GET /actuator/httpclient5-adaptive-timeout` (exposed like any Actuator endpoint) returns the
+- `GET /actuator/httpclient5adaptivetimeout` (exposed like any Actuator endpoint) returns the
   current computed timeout, p50/p90/p99, the policy state, the last resolved request and the
   per-rule configured/candidate/effective/delta values plus request, timeout and failure counts.
   In `dry-run` mode the candidate is exposed while the effective timeout remains the configured
