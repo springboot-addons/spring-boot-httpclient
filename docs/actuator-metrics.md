@@ -149,7 +149,7 @@ configured one (`differs=1`, `applied=false` in the endpoint).
 The actuator module registers a read-only endpoint:
 
 ```text
-GET /actuator/httpclient5-adaptive-timeout
+GET /actuator/httpclient5adaptivetimeout
 ```
 
 Expose it like any other endpoint:
@@ -159,7 +159,18 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,prometheus,httpclient5-adaptive-timeout
+        include: health,info,metrics,prometheus,httpclient5adaptivetimeout
+```
+
+The endpoint id is lowercase alphanumeric as required by Spring Boot Actuator. To keep the
+previous `/actuator/httpclient5-adaptive-timeout` path for existing clients, map it explicitly:
+
+```yaml
+management:
+  endpoints:
+    web:
+      path-mapping:
+        httpclient5adaptivetimeout: httpclient5-adaptive-timeout
 ```
 
 The response contains:
