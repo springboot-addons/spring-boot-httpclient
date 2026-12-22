@@ -60,7 +60,7 @@ public class HttpClientAdaptiveTimeoutAutoConfiguration {
 	}
 
 	@Bean
-	@ConditionalOnProperty(prefix = "management.endpoint.httpclient5-adaptive-timeout", name = "enabled",
+	@ConditionalOnProperty(prefix = "management.endpoint.httpclient5adaptivetimeout", name = "enabled",
 			havingValue = "true", matchIfMissing = true)
 	public AdaptiveTimeoutEndpoint adaptiveTimeoutEndpoint(AdaptiveTimeoutDiagnostics diagnostics) {
 		return new AdaptiveTimeoutEndpoint(diagnostics);

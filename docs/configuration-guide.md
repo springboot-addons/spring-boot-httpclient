@@ -278,7 +278,7 @@ Limits:
 
 ### Diagnostics
 
-The actuator endpoint `/actuator/httpclient5-adaptive-timeout` exposes the current computed
+The actuator endpoint `/actuator/httpclient5adaptivetimeout` exposes the current computed
 timeout, the policy state and, for each rule, the configured/inherited timeout, the effective
 timeout and the delta. Expose it with:
 
@@ -287,7 +287,18 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,prometheus,httpclient5-adaptive-timeout
+        include: health,info,metrics,prometheus,httpclient5adaptivetimeout
+```
+
+The endpoint id is lowercase alphanumeric as required by Spring Boot Actuator. To keep the
+previous `/actuator/httpclient5-adaptive-timeout` path for existing clients, map it explicitly:
+
+```yaml
+management:
+  endpoints:
+    web:
+      path-mapping:
+        httpclient5adaptivetimeout: httpclient5-adaptive-timeout
 ```
 
 The endpoint reports a `configuredSource` of `rule`, `default` or `unset`, the configured /
